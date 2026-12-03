@@ -96,6 +96,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 Full notes live on each [release](https://github.com/Tr33oflife/apk-builder-releases/releases); the headlines:
 
+### v0.9.44 — The build title names the version
+
+- The build bar, status banner and build toasts now read "TavV v2.26.0 (1324)" instead of just the profile name: the run carries the project version from the moment any stage learns it — the request, the Source step's project read, or the first built APK's identity for Gradle projects.
+
 ### v0.9.43 — Queue jobs can bring their own profile
 
 - A remote-queue job may carry a profile recipe (repo, route, publish target, branch); when the named profile does not exist on the PC, the app creates it from the recipe and builds — new apps no longer need a watch or a hands-on profile setup before their first queued build.

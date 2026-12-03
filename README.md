@@ -6,7 +6,7 @@ APK Builder is a small Windows program that builds apps on your own machine — 
 
 **Runs on:** Windows 10/11 · **Builds:** Android APKs · Windows programs
 
-📥 **[Download the latest release](https://github.com/Tr33oflife/apk-builder-releases/releases/latest)** · [All releases](https://github.com/Tr33oflife/apk-builder-releases/releases)
+📥 **[Download the latest release](https://github.com/Tr33oflife/apk-builder-releases/releases/latest)** — installer or portable ZIP, same program · [All releases](https://github.com/Tr33oflife/apk-builder-releases/releases) · [Source (MIT)](https://github.com/Tr33oflife/apk-builder)
 
 ![A build in progress: the eight build stages on the left with their states, the live build log streaming on the right](docs/images/build.png)
 *A build running. Eight stages — pre-flight, source, dependencies, codegen, tests, signing, build, verify — with the live log beside them.*
@@ -95,6 +95,16 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 ## Changelog
 
 Full notes live on each [release](https://github.com/Tr33oflife/apk-builder-releases/releases); the headlines:
+
+### v1.0.0 — The general release
+
+- **Installer or portable ZIP** — the same program, your choice of install.
+- **Demo build** on Home: a tiny public project builds end-to-end in about two minutes.
+- **Crash recovery**: interrupted builds are recorded, their Gradle daemons stopped, and Retry rebuilds them.
+- **Disk discipline**: per-project retention prunes old build files automatically; low disk warns at pre-flight.
+- **Self-update safety**: the previous version is kept and restored automatically if an update fails to start.
+- **Retry semantics, concurrency guardrail, plain-English failure summaries, a diagnostics ZIP export, the Home "Waiting on you" inbox, log filter/copy/follow-pause, and a full design pass** (one icon set, designed empty states, plainer labels).
+- **Source is public** under MIT, with FAQ and a support policy (latest release only). No telemetry, ever.
 
 ### v0.9.44 — The build title names the version
 

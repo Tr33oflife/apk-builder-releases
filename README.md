@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.1.0 — Watch the whole account
+
+A third kind of watch: turn on the GitHub account watch and the app lists your repositories every few minutes, checks the new or changed ones for an `apk_builder.yaml` manifest, and offers each hit — Watch it, Build now, or Ignore — on the Watches screen and in the Home inbox. An optional auto mode turns discoveries into watches on sight (they still baseline first, so nothing builds until the next push). Carries 1.0.3 whole.
+
 ### v1.0.3 — The design, transcribed
 
 The approved 1.0 mockup, implemented from the mockup itself this time: top bar with version chip, sidebar Profiles list with lit watch dots and the GitHub Connected block, "Ready to build" Home with the toolchain sentence and source bar, tag-pill project cards with Watching and Last lines, the build's name over a dotted step list, History as rows in one panel, and the build bar at the bottom of the window with its gold-to-green progress track. The quiet palette now covers every screen. Carries 1.0.2 whole (wizard, stale-update fix, and the 1.0.0 release pass).

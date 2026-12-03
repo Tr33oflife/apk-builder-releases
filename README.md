@@ -96,6 +96,11 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 Full notes live on each [release](https://github.com/Tr33oflife/apk-builder-releases/releases); the headlines:
 
+### v1.0.1 — Start a watched project from the app
+
+- **New watched project wizard** (Watches screen): one form — repo typed or picked from your GitHub account, name, branch, route — creates the project profile and its bound build watch together. No more building the profile first and registering the watch second.
+- Duplicate repo+branch watches and project-name collisions are refused with an explanation; an existing profile for the repo is reused.
+
 ### v1.0.0 — The general release
 
 - **Installer or portable ZIP** — the same program, your choice of install.

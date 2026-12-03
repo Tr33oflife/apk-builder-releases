@@ -96,6 +96,9 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 Full notes live on each [release](https://github.com/Tr33oflife/apk-builder-releases/releases); the headlines:
 
+### v1.0.2 — The design, implemented
+The approved design is now actually in the app: source builds front and centre (hero drop zone, Open a folder / Open a .zip), lit status dots on project cards, raised gradient cards and bars, and History rows that name each build's source. Also fixed: the update banner could offer a downgrade (a stale verdict from an older install) — it can't any more.
+
 ### v1.0.1 — Start a watched project from the app
 
 - **New watched project wizard** (Watches screen): one form — repo typed or picked from your GitHub account, name, branch, route — creates the project profile and its bound build watch together. No more building the profile first and registering the watch second.

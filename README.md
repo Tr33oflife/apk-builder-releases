@@ -94,6 +94,14 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.0 — When a build fails, it says why
+
+Four builds in a night died on an empty "Flutter exists but did not run: " — so now every toolchain probe keeps its diagnostics (exit code or timeout, elapsed time, the tail of the tool's output) and the failure line prints them; pre-flight retries a failed-to-run probe once after 5 seconds and takes the second check as the verdict. The Keys screen grows an Export bundle button per profile (keystore + key.properties as one ZIP — complete for key file profiles; keystore profiles carry a README in the bundle stating their passwords are typed per build and not included) and a stray-keys list: keystores found on disk in the keys folder, profile source folders, and work folders that no profile references. Carries 1.2.0 whole.
+
+### v1.2.0 — The completeness pass
+
+GitHub token health: the sidebar now says "Token expired" or "Token expiring" with the reason, backed by a live probe, instead of a false "Connected". A Signing keys inventory (the Keys screen): every profile's signing arrangement, whether the keystore is actually on this PC, its expected signer, and a backup nag until you confirm it's backed up. Optional Play app bundle (.aab) output on the Flutter and Gradle routes. A Rust build route (Cargo.toml projects: cargo build --release, managed rustup install, health check included). Release notes generated from the commit log when a repo carries no RELEASE_NOTES.md. The app version now also shows in the sidebar footer and on the Settings screen. Carries 1.1.0 whole.
+
 ### v1.1.0 — Watch the whole account
 
 A third kind of watch: turn on the GitHub account watch and the app lists your repositories every few minutes, checks the new or changed ones for an `apk_builder.yaml` manifest, and offers each hit — Watch it, Build now, or Ignore — on the Watches screen and in the Home inbox. An optional auto mode turns discoveries into watches on sight (they still baseline first, so nothing builds until the next push). Carries 1.0.3 whole.

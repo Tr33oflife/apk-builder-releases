@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.1 — One button clears every work folder
+
+The owner cleared the TavV work folder by hand three times in one night: the per-profile "Clean outputs" button only removes build/ and .dart_tool/, while the generated registrant files and untracked folders that block the pull survive it. The Clean up screen now has a single Clear all work folders button — it deletes every repo profile's whole work folder (the local clone) in one tap, with a confirmation, and reports how many folders were cleared and how much was freed. Local-source profiles are never touched, and it refuses while a build is running. Carries 1.3.0 whole.
+
 ### v1.3.0 — When a build fails, it says why
 
 Four builds in a night died on an empty "Flutter exists but did not run: " — so now every toolchain probe keeps its diagnostics (exit code or timeout, elapsed time, the tail of the tool's output) and the failure line prints them; pre-flight retries a failed-to-run probe once after 5 seconds and takes the second check as the verdict. The Keys screen grows an Export bundle button per profile (keystore + key.properties as one ZIP — complete for key file profiles; keystore profiles carry a README in the bundle stating their passwords are typed per build and not included) and a stray-keys list: keystores found on disk in the keys folder, profile source folders, and work folders that no profile references. Carries 1.2.0 whole.

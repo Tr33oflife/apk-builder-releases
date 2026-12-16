@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.2 — Automatic signing keys + a real discovery check
+
+When a build parks NEEDS PASSWORD against a profile with no key attached at all, the app now creates the pair itself — a random 24-character password and a keytool keystore (RSA 2048, 27 years) — under the storage base's keys folder for that profile, attaches it in keyfile mode so later builds sign unattended, and releases the parked build. A parked entry gets a "Create a signing key and release" button on its History record, no new push needed. The password is recoverable from the generated key.properties and never appears in logs or notifications. The Watches room also gains a "Check for new projects now" button that forces an account-watch discovery cycle past the 5-minute throttle and reports what it found — the old "Check now" only ever polled watches that already exist, so it is relabeled "Check watched repos now". Carries 1.3.1 whole.
+
 ### v1.3.1 — One button clears every work folder
 
 The owner cleared the TavV work folder by hand three times in one night: the per-profile "Clean outputs" button only removes build/ and .dart_tool/, while the generated registrant files and untracked folders that block the pull survive it. The Clean up screen now has a single Clear all work folders button — it deletes every repo profile's whole work folder (the local clone) in one tap, with a confirmation, and reports how many folders were cleared and how much was freed. Local-source profiles are never touched, and it refuses while a build is running. Carries 1.3.0 whole.

@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.6 — Publish to beta channels
+
+A profile can now carry a second publish target — a beta repo beside the stable one (the TavV profile ships with tavv-beta-releases). Every Publish button asks Stable or Beta, naming the repo and channel, only when the profile has a beta repo — otherwise it behaves exactly as before. A beta publish creates a prerelease in the beta repo; stable publishes are unchanged. Queue jobs carry a publish channel (default stable). History and the inbox show where a build was published (repo + channel). Carries 1.3.5 whole.
+
 ### v1.3.5 — Stale work folders no longer kill the build
 
 A work folder that exists without its .git (leftover from an interrupted build) used to die at Source — git refuses to clone into a non-empty folder. The builder now moves it aside to a timestamped backup next to it (nothing deleted) and clones fresh, logging the backup path. The dirty-tree guard for real clones is untouched. The health panel now tells the three clone states apart (present / missing / exists-but-not-a-clone) instead of calling a stale folder "no clone yet". Same handling at the watch paths. Carries 1.3.4 whole.

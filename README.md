@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.3 — Keys at creation, refresh that survives failure, a Queue room
+
+The token refresh was written and wired but failed silently — one bad response deleted the stored refresh token and recorded nothing, which is how the token died on Dec 18. A failed refresh now never deletes the refresh token or its expiry (only disconnect/reconnect clears them); failures are recorded with time and error and shown in token health and the sidebar; refresh starts when under an hour remains and retries after a failure. And the key for a new project now exists before any build ever runs: a profile created with signing on and no key material gets its keypair generated at creation — queue recipe, wizard, or editor — so a remote push for a brand-new app builds and publishes with no clicks and no profile made by hand. Queue-claim parks get the same auto-key as a backstop, and a parked queue row gets a "Create a signing key and release" button. Queue gets its own sidebar room with a live badge (queued + parked), and queued jobs can take their password in advance (stored locally only, never sent to the Worker). Carries 1.3.2 whole.
+
 ### v1.3.2 — Automatic signing keys + a real discovery check
 
 When a build parks NEEDS PASSWORD against a profile with no key attached at all, the app now creates the pair itself — a random 24-character password and a keytool keystore (RSA 2048, 27 years) — under the storage base's keys folder for that profile, attaches it in keyfile mode so later builds sign unattended, and releases the parked build. A parked entry gets a "Create a signing key and release" button on its History record, no new push needed. The password is recoverable from the generated key.properties and never appears in logs or notifications. The Watches room also gains a "Check for new projects now" button that forces an account-watch discovery cycle past the 5-minute throttle and reports what it found — the old "Check now" only ever polled watches that already exist, so it is relabeled "Check watched repos now". Carries 1.3.1 whole.

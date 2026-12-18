@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.7 — Re-read the signer from the keystore
+
+A "Re-read from keystore" button now sits next to the Expected signer field in the profile editor and the wizard. It reads the fingerprint off the attached keystore with keytool and overwrites the field — no hand-pasting, no new key generated, nothing in the keystore changed. It closes the gap behind the Calibre Reader 0.1.1 Verify failure, where the fingerprint and the keystore had come from two different generations. If the read fingerprint already matches, it says so and changes nothing. Carries 1.3.6 whole.
+
 ### v1.3.6 — Publish to beta channels
 
 A profile can now carry a second publish target — a beta repo beside the stable one (the TavV profile ships with tavv-beta-releases). Every Publish button asks Stable or Beta, naming the repo and channel, only when the profile has a beta repo — otherwise it behaves exactly as before. A beta publish creates a prerelease in the beta repo; stable publishes are unchanged. Queue jobs carry a publish channel (default stable). History and the inbox show where a build was published (repo + channel). Carries 1.3.5 whole.

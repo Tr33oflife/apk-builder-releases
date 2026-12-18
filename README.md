@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.8 — A visible Publish to Beta button
+
+History rows for succeeded, unpublished builds now show "Publish to Beta" beside "Publish to GitHub" when the profile has a beta repo set. It publishes straight to the beta repo as a prerelease — no confirm after it, the button names the destination. Same button on the Home inbox "not published" items. Also fixes a 1.3.7 defect where opening a profile in the editor threw an error and the publish fields never filled in. Carries 1.3.7 whole.
+
 ### v1.3.7 — Re-read the signer from the keystore
 
 A "Re-read from keystore" button now sits next to the Expected signer field in the profile editor and the wizard. It reads the fingerprint off the attached keystore with keytool and overwrites the field — no hand-pasting, no new key generated, nothing in the keystore changed. It closes the gap behind the Calibre Reader 0.1.1 Verify failure, where the fingerprint and the keystore had come from two different generations. If the read fingerprint already matches, it says so and changes nothing. Carries 1.3.6 whole.

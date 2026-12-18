@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.5 — Stale work folders no longer kill the build
+
+A work folder that exists without its .git (leftover from an interrupted build) used to die at Source — git refuses to clone into a non-empty folder. The builder now moves it aside to a timestamped backup next to it (nothing deleted) and clones fresh, logging the backup path. The dirty-tree guard for real clones is untouched. The health panel now tells the three clone states apart (present / missing / exists-but-not-a-clone) instead of calling a stale folder "no clone yet". Same handling at the watch paths. Carries 1.3.4 whole.
+
 ### v1.3.4 — Dismiss the "Waiting on you" list
 
 Every row on Home's "Waiting on you" section gets an X, plus a Dismiss all in the header. Dismiss hides the row from Home only — nothing is deleted and nothing is unpublished: the build stays in History with its Publish to GitHub button, and a dismissed parked build stays parked in Watches → Remote queue. A new park after a dismissal makes the line come back. When everything is dismissed, the section hides. Carries 1.3.3 whole.

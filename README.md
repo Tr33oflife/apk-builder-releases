@@ -94,6 +94,10 @@ The app is unsigned, so Windows will warn on the first run: **More info → Run 
 
 ## Changelog
 
+### v1.3.9 — Republish an already-published build to stable
+
+A build published to beta now shows a "Publish to Stable" button in History, and a build published to stable shows "Publish to Beta". History remembers a publish per channel, so a build published to both shows both destinations. Publishing from History uploads the build's local artifacts, so it never downloads anything from GitHub and a stale API response can't block the move to stable. Carries 1.3.8 whole.
+
 ### v1.3.8 — A visible Publish to Beta button
 
 History rows for succeeded, unpublished builds now show "Publish to Beta" beside "Publish to GitHub" when the profile has a beta repo set. It publishes straight to the beta repo as a prerelease — no confirm after it, the button names the destination. Same button on the Home inbox "not published" items. Also fixes a 1.3.7 defect where opening a profile in the editor threw an error and the publish fields never filled in. Carries 1.3.7 whole.
